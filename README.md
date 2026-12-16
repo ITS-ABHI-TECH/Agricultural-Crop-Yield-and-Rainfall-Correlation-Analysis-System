@@ -4,7 +4,7 @@ INT312 • Big Data Fundamentals • Lovely Professional University
 
 A Hive-based analytics pipeline that correlates government open datasets on rainfall and crop yield to uncover relationships useful for agricultural planning.
 
-[Open live dashboard](https://agripulse-kharif-int312.focusedegret8.chatgpt.site) · [Unit evidence](documentation/syllabus.md)
+[Open live dashboard](https://its-abhi-tech.github.io/Agricultural-Crop-Yield-and-Rainfall-Correlation-Analysis-System/) · [Unit evidence](documentation/syllabus.md)
  
 [Report](documentation/AgriPulse_Report.pdf) · [Presentation](documentation/AgriPulse_INT312.pptx) · [Execution evidence](results/job.log)
 
