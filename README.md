@@ -8,7 +8,7 @@ A Hive-based analytics pipeline that correlates government open datasets on rain
  
 [Report](documentation/AgriPulse_Report.pdf) · [Presentation](documentation/AgriPulse_INT312.pptx) · [Execution evidence](results/job.log)
 
-The [GitHub Pages dashboard](https://its-abhi-tech.github.io/Agricultural-Crop-Yield-and-Rainfall-Correlation-Analysis-System/) is prepared in the docs directory. Use the live dashboard above until Pages is enabled.
+The `gh-pages` branch contains the standalone, read-only dashboard.
 
 ![Punjab rice and monsoon rainfall](documentation/correlation.jpg)
 
