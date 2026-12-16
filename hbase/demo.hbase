@@ -1,6 +1,0 @@
-put 'practice','demo','note:state','draft'
-get 'practice','demo'
-put 'practice','demo','note:state','checked'
-get 'practice','demo'
-deleteall 'practice','demo'
-get 'practice','demo'

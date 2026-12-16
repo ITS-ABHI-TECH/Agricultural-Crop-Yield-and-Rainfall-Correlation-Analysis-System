@@ -1,2 +1,0 @@
-create 'agriculture_records','rain','crop' unless exists 'agriculture_records'
-create 'practice',{NAME=>'note',TTL=>600} unless exists 'practice'

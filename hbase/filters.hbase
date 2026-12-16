@@ -1,3 +1,0 @@
-get 'agriculture_records','PUNJAB#RICE#2010'
-scan 'agriculture_records',{FILTER=>"PrefixFilter('PUNJAB#RICE')",LIMIT=>5}
-scan 'agriculture_records',{FILTER=>"SingleColumnValueFilter('crop','name',=,'binary:RICE')",LIMIT=>5}
