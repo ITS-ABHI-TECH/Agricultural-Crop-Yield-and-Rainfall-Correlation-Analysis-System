@@ -1,0 +1,63 @@
+/ OK
+/queries OK
+/data OK
+/log/job OK
+/log/storage OK
+/log/hive OK
+/log/cassandra OK
+/log/hbase OK
+Storage True 2.78 %
+Xceivers: 0
+Last contact: Wed Dec 16 06:20:24 UTC 2026
+Last Block Report: Wed Dec 16 06:14:00 UTC 2026
+Num of Blocks: 43
+
+
+
+Files True 3.16 griculture/warehouse/pairs
+-rw-r--r--   1 agent supergroup       6950 2026-12-16 06:16 /agriculture/warehouse/pairs/000000_0
+
+Nodes True 1.81 de-Http-Address	Number-of-Running-Containers
+ localhost:45454	        RUNNING	   localhost:8042	                           0
+
+Jobs True 1.59 efault	          FINISHED	         SUCCEEDED	           100%	http://62b0694dc95e:19888/jobhistory/job/job_1797401643743_0001
+
+0 True 15.63 agriculture_analytics
+default
+
+1 True 12.74 coefficients
+grouped_input
+harvest
+pairs
+precipitation
+
+2 True 15.04 yr=2001
+yr=2002
+yr=2003
+yr=2004
+yr=2005
+yr=2006
+yr=2007
+yr=2008
+yr=2009
+yr=2010
+yr=2011
+yr=2012
+yr=2013
+yr=2014
+
+3 True 16.5           	 
+Sort Columns:       	[]                  	 
+Storage Desc Params:	 	 
+	serialization.format	1                   
+
+4 True 15.66            	 
+Storage Desc Params:	 	 
+	field.delim         	\t                  
+	serialization.format	\t                  
+
+5 True 15.52 UTTARAKHAND	BAJRA	Annual	10	-0.008430725630962657	305.3069596324329	0.11443827402428589	2001	2014	1441.48	1.0629653679653681
+
+6 True 16.13 2001	BAJRA	828.0	598.0	10	0.7222222222222222	1247.0	949.8
+BIHAR	2001	GROUNDNUT	245.0	137.0	7	0.5591836734693878	1247.0	949.8
+

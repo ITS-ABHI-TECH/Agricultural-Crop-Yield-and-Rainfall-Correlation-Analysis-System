@@ -1,0 +1,10 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+SLF4J: Failed to load class "org.slf4j.impl.StaticMDCBinder".
+SLF4J: Defaulting to no-operation MDCAdapter implementation.
+SLF4J: See http://www.slf4j.org/codes.html#no_static_mdc_binder for further details.
+Dec 16, 2026 6:16:44 AM org.apache.hbase.thirdparty.io.netty.util.internal.MacAddressUtil defaultMachineId
+WARNING: Failed to find a usable hardware address from the network interfaces; using random bytes: 9e:b1:e3:dc:96:9e:99:53
+Rows written: 285
+keyvalues={ARUNACHAL PRADESH#MAIZE#2001/crop:name/1797401804387/Put/vlen=5/seqid=0, ARUNACHAL PRADESH#MAIZE#2001/crop:tpha/1797401804387/Put/vlen=17/seqid=0, ARUNACHAL PRADESH#MAIZE#2001/rain:annual/1797401804387/Put/vlen=6/seqid=0}

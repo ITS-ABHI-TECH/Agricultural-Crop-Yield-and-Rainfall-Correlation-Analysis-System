@@ -1,0 +1,43 @@
+/ OK
+/queries OK
+/data OK
+/log/job OK
+/log/storage OK
+/log/hive OK
+/log/cassandra OK
+/log/hbase OK
+Cassandra True 0.79   0.352308
+ RICE | Annual |            PUNJAB | 14 |  0.483183
+ RICE | Annual |       UTTARAKHAND | 14 | -0.024365
+
+(5 rows)
+
+HBase True 9.06 column=rain:annual, timestamp=2026-12-16T06:16:44.387, value=2335.5
+5 row(s)
+Took 0.0715 seconds
+hbase:004:0> 
+hbase:001:0> 
+
+testC True 0.58 E.
+Consistency level set to QUORUM.
+
+ id | label
+----+---------
+  1 | checked
+
+(1 rows)
+
+ id | label
+----+-------
+
+
+(0 rows)
+
+testH True 9.06 Took 0.0075 seconds
+hbase:006:0> get 'practice','demo'
+COLUMN  CELL
+0 row(s)
+Took 0.0076 seconds
+hbase:007:0> 
+hbase:001:0> 
+

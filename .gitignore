@@ -1,0 +1,14 @@
+.store/
+.cluster/
+.pid/
+.venv/
+data/
+*.class
+mapreduce/classes/
+metastore_db/
+derby.log
+.env
+__pycache__/
+results/hadoop-*
+results/userlogs/
+*.crc

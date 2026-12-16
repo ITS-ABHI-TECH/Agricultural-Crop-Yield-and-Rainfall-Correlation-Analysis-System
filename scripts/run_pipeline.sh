@@ -1,0 +1,9 @@
+set -eu
+source scripts/env.sh
+bash scripts/download_data.sh
+bash scripts/build.sh
+bash scripts/start.sh
+bash scripts/process.sh
+bash scripts/warehouse.sh
+python tests/verify.py
+python backend/app.py

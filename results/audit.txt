@@ -1,0 +1,15 @@
+Crop
+  accepted   3358
+  groups   285
+  invalid   15
+  outside   242718
+  rows   246091
+Rain
+  accepted   98
+  groups   98
+  outside   4018
+  rows   4116
+
+Matched crop groups 285 • unmatched 0
+Rain years without crop records 19
+Verified 42 coefficients • maximum difference 6e-16
