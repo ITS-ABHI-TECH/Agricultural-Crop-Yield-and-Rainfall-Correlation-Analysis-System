@@ -12,11 +12,26 @@ function paint(){const m=root.dataset.mode||'light',css=getComputedStyle(root);
  if(window.Chart){Chart.defaults.color=css.getPropertyValue('--mute');Chart.defaults.borderColor=css.getPropertyValue('--line')}}
 b.onclick=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('mode',root.dataset.mode)}catch{}paint();draw()};
 const go=name=>[...nav.querySelectorAll('button')].find(x=>x.textContent===name)?.click();
+const el_=(c,h)=>Object.assign(document.createElement('div'),{className:c,innerHTML:h});
 function hero(el){
- let rain='';for(let i=0;i<34;i++)rain+=`<path class="drop" d="M${(i*137)%1000} 0l-4 16" style="animation-delay:-${(i*.37)%1.8}s"/>`;
- let field='';for(let i=0;i<9;i++)field+=`<path d="M0 ${250+i*22}C220 ${170+i*26} 420 ${330+i*12} 640 ${240+i*20}S900 ${180+i*24} 1000 ${230+i*22}" fill="none" stroke="#A3E635" opacity="${.12+i*.035}"/>`;
- el.classList.add('hero');el.innerHTML=`<svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rain}${field}</svg><div><h2>Turning rainfall into agricultural intelligence.</h2><p>Explore how rainfall and crop yield moved together across Indian states, using a big data pipeline.</p><button>Explore analytics</button><button>View architecture</button></div>`;
- const [x,y]=el.querySelectorAll('button');x.onclick=()=>go('Correlation');y.onclick=()=>go('Methodology')}
+ let rain='';for(let i=0;i<24;i++)rain+=`<path class="drop" d="M${(i*137)%1000} 0l-4 16" style="animation-delay:-${(i*.37)%1.8}s"/>`;
+ el.classList.add('hero');el.innerHTML=`<svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rain}</svg><div><h2>Does more rain mean a bigger harvest?</h2><p>AgriPulse compares rainfall with Kharif crop yield across Indian states, so you can see the answer in the data.</p><button>Try it below</button> <button>Open correlations</button></div>`;
+ const [x,y]=el.querySelectorAll('button');y.onclick=()=>go('Correlation');
+ const demo=el_('land','<h2>Pick a state, a crop and a year</h2><div class="demo"><div class="chips"></div><div class="chips"></div><label></label><input type="range" aria-label="Year"><output></output></div>');
+ el.after(demo);x.onclick=()=>demo.scrollIntoView();
+ const [sc,cc]=demo.querySelectorAll('.chips'),range=demo.querySelector('input'),label=demo.querySelector('label'),out_=demo.querySelector('output');
+ const uniq=a=>[...new Set(a)].sort();let st='PUNJAB',cr='RICE',rows=[];
+ function chips(box,list,on,pick){box.replaceChildren(...list.map(v=>{const b=Object.assign(document.createElement('button'),{textContent:v,className:v===on?'on':''});b.onclick=()=>pick(v);return b}))}
+ function show(){const r=rows[range.value];label.textContent='Year '+r.year;out_.innerHTML=`<div><b>${Math.round(r.annual).toLocaleString('en-IN')} mm</b>rain that year</div><div><b>${r.yield.toFixed(2)} t/ha</b>crop yield</div>`}
+ function draw_(){const crops=uniq(p.filter(r=>r.state===st).map(r=>r.crop));if(!crops.includes(cr))cr=crops[0];
+  chips(sc,uniq(p.map(r=>r.state)),st,v=>{st=v;draw_()});chips(cc,crops,cr,v=>{cr=v;draw_()});
+  rows=p.filter(r=>r.state===st&&r.crop===cr).sort((a,b)=>a.year-b.year);range.min=0;range.max=rows.length-1;range.value=range.max;show()}
+ range.oninput=show;draw_();
+ const steps=[['Collect','Two files: crop production and rainfall.'],['Clean','MapReduce removes bad rows and adds up districts.'],['Join','Hive matches the same state and year.'],['Compare','Correlation shows whether rain and yield moved together.']];
+ view.append(el_('land','<h2>From two files to one answer</h2><div class="steps">'+steps.map((s,i)=>`<div><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')+'</div>'));
+ const faq=[['Does rain cause higher yield?','Not proven here. Correlation only shows that the two moved together.'],['Can it predict next year?','No. It studies past data from 2001 to 2014.'],['Why yield and not production?','Production also rises when more land is planted.']];
+ view.append(el_('land','<h2>Common questions</h2>'+faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')));
+ const end=el_('land cta','<h2>See the full picture</h2><button>Check data reliability</button>');end.querySelector('button').onclick=()=>location.href=script.dataset.link;view.append(end)}
 function count(el){const t=el.textContent;if(calm||!/^[\d,]+$/.test(t))return;const end=+t.replace(/,/g,''),s=performance.now();
  const step=now=>{const k=Math.min((now-s)/700,1);el.textContent=k<1?Math.round(end*k).toLocaleString('en-IN'):t;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function tools(card){const c=card.querySelector('canvas'),d=document.createElement('div');d.className='tools';d.innerHTML='<button>Full screen</button><button>Save PNG</button>';card.prepend(d);
@@ -25,7 +40,7 @@ function tools(card){const c=card.querySelector('canvas'),d=document.createEleme
 function pipeline(){const a=document.createElement('article');a.innerHTML='<h2>How the data flows</h2><div class="pipe">'+stages.map(x=>'<button>'+x[0]+'</button>').join('<i></i>')+'</div><p aria-live="polite"></p><p>HBase, Cassandra and the dashboard are separate uses of the Hive results.</p>';
  const bs=a.querySelectorAll('.pipe button'),p=a.querySelector('p');bs.forEach((x,i)=>x.onclick=()=>{bs.forEach(y=>y.classList.toggle('on',y===x));p.textContent=stages[i][1]});view.prepend(a);bs[0].click()}
 let shown='';
-function refresh(){const page=title.textContent;tip.textContent=help[page]||'';
+function refresh(){const page=title.textContent;document.body.classList.toggle('home',page==='Overview');tip.textContent=help[page]||'';
  if(!nav.querySelector('a'))nav.append(Object.assign(document.createElement('a'),{href:script.dataset.link,textContent:'Data reliability'}));
  const banner=view.querySelector('.banner:not(.hero)');if(banner){hero(banner);view.querySelectorAll('.metric b').forEach(count)}
  view.querySelectorAll('canvas').forEach(c=>{const card=c.closest('article');if(card&&!card.querySelector('.tools'))tools(card)});

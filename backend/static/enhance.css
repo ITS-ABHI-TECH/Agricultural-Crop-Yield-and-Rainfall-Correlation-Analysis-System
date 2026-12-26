@@ -24,3 +24,22 @@ button:hover{border-color:var(--acc);background:var(--card)}:focus-visible{outli
 .pipe i{flex:1 0 24px;height:2px;background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 12px);animation:flow .8s linear infinite}@keyframes flow{to{background-position:12px 0}}
 @media(max-width:700px){.metric:first-child{grid-column:span 1}.banner.hero{padding:32px 20px}header small{display:none}.pipe i{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* landing-style overview */
+body.home h1,body.home #help,body.home #stamp{display:none}
+.banner.hero{min-height:0;text-align:center;padding:72px 20px 56px;border-radius:32px;background:color-mix(in srgb,var(--acc) 11%,var(--card));color:var(--ink)}
+.hero>div{margin:auto;max-width:760px}.hero h2{font-size:clamp(36px,6vw,68px)}.hero p{color:var(--mute);margin:0 auto 14px;font-size:18px}
+.hero button,.cta button{padding:14px 26px;border-radius:99px;font-weight:600;border:2px solid var(--acc);background:transparent;color:var(--ink)}
+.hero button:first-of-type,.cta button{background:var(--acc);color:var(--bg)}
+.drop{stroke:var(--acc);opacity:.3}
+.land{margin:72px 0;text-align:center}.land>h2{font-size:clamp(28px,4vw,44px);margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}.chips button{border-radius:99px;margin:0}.chips button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.demo{max-width:720px;margin:auto;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:28px}
+.demo input{width:100%;accent-color:var(--acc)}.demo output{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.demo output div{background:var(--bg);border-radius:18px;padding:18px}.demo output b{display:block;font:800 36px Manrope,sans-serif;color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;text-align:left}
+.steps div{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;transition:transform .2s,border-color .2s}.steps div:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--acc)}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--bg)}.steps h3{margin:14px 0 6px;font-family:Manrope,sans-serif}
+.land details{max-width:720px;margin:10px auto;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px}summary{cursor:pointer;font-weight:600}
+.cta{background:color-mix(in srgb,var(--acc) 11%,var(--card));border-radius:32px;padding:48px 20px}
+@media(max-width:700px){.demo output{grid-template-columns:1fr}.land{margin:44px 0}}
