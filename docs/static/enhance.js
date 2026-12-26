@@ -40,7 +40,10 @@ function tools(card){const c=card.querySelector('canvas'),d=document.createEleme
 function pipeline(){const a=document.createElement('article');a.innerHTML='<h2>How the data flows</h2><div class="pipe">'+stages.map(x=>'<button>'+x[0]+'</button>').join('<i></i>')+'</div><p aria-live="polite"></p><p>HBase, Cassandra and the dashboard are separate uses of the Hive results.</p>';
  const bs=a.querySelectorAll('.pipe button'),p=a.querySelector('p');bs.forEach((x,i)=>x.onclick=()=>{bs.forEach(y=>y.classList.toggle('on',y===x));p.textContent=stages[i][1]});view.prepend(a);bs[0].click()}
 let shown='';
-function refresh(){const page=title.textContent;document.body.classList.toggle('home',page==='Overview');tip.textContent=help[page]||'';
+function pills(){document.querySelectorAll('#filters select:not([data-done])').forEach(sel=>{sel.dataset.done=1;if(sel.options.length>8)return;
+ const label=sel.parentElement,box=Object.assign(document.createElement('div'),{className:'chips'});label.classList.add('chipped');
+ [...sel.options].forEach(o=>{const b=Object.assign(document.createElement('button'),{textContent:o.text,className:o.value===sel.value?'on':''});b.type='button';b.onclick=e=>{e.preventDefault();sel.value=o.value;sel.onchange()};box.append(b)});label.append(box)})}
+function refresh(){const page=title.textContent;document.body.classList.toggle('home',page==='Overview');pills();tip.textContent=help[page]||'';
  if(!nav.querySelector('a'))nav.append(Object.assign(document.createElement('a'),{href:script.dataset.link,textContent:'Data reliability'}));
  const banner=view.querySelector('.banner:not(.hero)');if(banner){hero(banner);view.querySelectorAll('.metric b').forEach(count)}
  view.querySelectorAll('canvas').forEach(c=>{const card=c.closest('article');if(card&&!card.querySelector('.tools'))tools(card)});
