@@ -43,3 +43,16 @@ body.home h1,body.home #help,body.home #stamp{display:none}
 .land details{max-width:720px;margin:10px auto;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px}summary{cursor:pointer;font-weight:600}
 .cta{background:color-mix(in srgb,var(--acc) 11%,var(--card));border-radius:32px;padding:48px 20px}
 @media(max-width:700px){.demo output{grid-template-columns:1fr}.land{margin:44px 0}}
+
+/* same look on every page */
+body:not(.home) h1{text-align:center;font-size:clamp(36px,5vw,60px);margin:0;padding:48px 16px 8px;background:color-mix(in srgb,var(--acc) 11%,var(--card));border-radius:32px 32px 0 0}
+#help{border:0;border-radius:0 0 32px 32px;text-align:center;color:var(--mute);font-size:17px;padding:0 20px 36px;background:color-mix(in srgb,var(--acc) 11%,var(--card));margin-bottom:28px}
+#stamp{text-align:center;margin-bottom:10px}
+article,.metric{border:2px solid var(--line);border-radius:24px}article:hover,.metric:hover{border-color:var(--acc);transform:translateY(-3px)}article{transition:transform .2s,border-color .2s}article h2{text-align:center}
+article:fullscreen{transform:none}.metric{text-align:center;border-top-width:5px}.metric:first-child{border-color:#14532d}
+section button,.tools button{border-radius:99px;border:2px solid var(--line)}section button:hover{border-color:var(--acc)}section .chips button.on,section .pipe button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+#filters{justify-content:center;flex-direction:column;align-items:center}#filters label{text-align:center}#filters .chips{margin:6px 0 0}#filters .chips button{border-radius:99px;border:2px solid var(--line);font-size:14px}#filters .chips button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+#filters select,input[type=search]{border-radius:99px;border:2px solid var(--line);padding:10px 18px}#filters label.chipped select{display:none}
+table{margin:auto}th{font-size:13px}tr:hover td{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+/* reliability page */
+main>p+h1{margin-bottom:24px!important;padding-bottom:40px!important;border-radius:32px!important}
