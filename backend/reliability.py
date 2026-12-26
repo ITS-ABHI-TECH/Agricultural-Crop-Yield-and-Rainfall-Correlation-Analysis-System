@@ -41,13 +41,30 @@ def analyse():
     return sorted(out, key=lambda x: x['chance'])
 
 def page():
+    rows = analyse()
+    holds = sum(x['verdict'] == 'Holds up' for x in rows)
+    audit = (PAIRS.parent / 'audit.txt').read_text()
     head = ['State', 'Crop', 'Rain', 'Years', 'r', 'r without trend', 'Chance (p)', 'Verdict']
     body = ''.join(
         f"<tr><td>{x['state']}</td><td>{x['crop']}</td><td>{x['period']}</td><td>{x['years']}</td>"
         f"<td>{x['r']:.3f}</td><td>{x['trend_removed']:.3f}</td><td>{x['chance']:.3f}</td>"
-        f"<td>{x['verdict']}</td></tr>" for x in analyse())
-    return ('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Reliability check</title><style>body{font-family:sans-serif;margin:24px}'
-            'td,th{border:1px solid #bbb;padding:6px 10px}table{border-collapse:collapse;display:block;overflow:auto}tr:nth-child(even){background:#eef4df}'
-            'th{background:#124E3A;color:white}</style><p><a href="./">← Back to dashboard</a></p><h1>How reliable is each correlation?</h1>'
-            '<p>Many results were tested together, so treat every one as a lead, not proof.</p>'
-            '<table><tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr>' + body + '</table>')
+        f"<td><span class='tag {'ok' if x['verdict'] == 'Holds up' else ''}'>{x['verdict']}</span></td></tr>"
+        for x in rows)
+    cards = ''.join(f'<div class=metric><b>{v}</b>{k}</div>' for v, k in (
+        (len(rows), 'correlations tested'), (holds, 'hold up'), (len(rows) - holds, 'have weak evidence')))
+    return HEAD + f"""<main><p><a href="./">Back to dashboard</a></p><h1>Data reliability</h1>
+<div class=metrics>{cards}</div>
+<article><h2>Pipeline verification record</h2><pre>{audit}</pre></article>
+<article><h2>Data sources</h2><p>Crop and rainfall files are public mirrors (Kaggle and GitHub) of government data.
+Exact match with the official releases has not been confirmed.</p></article>
+<article><h2>How reliable is each correlation?</h2>
+<p>A result holds up if shuffled data rarely matches it (p below 0.05) and it stays at least 0.4 after removing the yearly trend.
+Many results were tested together, so treat each as a lead, not proof.</p>
+<label>Search state or crop <input id=q type=search></label>
+<table><tr>{''.join(f'<th>{h}</th>' for h in head)}</tr>{body}</table></article></main>
+<script>document.getElementById('q').oninput=e=>document.querySelectorAll('tr').forEach((r,i)=>{{if(i)r.hidden=!r.textContent.toLowerCase().includes(e.target.value.toLowerCase())}})</script>"""
+
+HEAD = ("<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+        "<script>try{document.documentElement.dataset.mode=localStorage.getItem('mode')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>"
+        "<title>Data reliability | AgriPulse</title><link rel=stylesheet href=./static/style.css><link rel=stylesheet href=./static/enhance.css>"
+        "<style>.tag{border:1px solid var(--line);border-radius:99px;padding:2px 10px}.tag.ok{color:var(--acc);border-color:var(--acc)}article{margin:16px 0}input{padding:8px;margin:0 0 12px}</style>")
