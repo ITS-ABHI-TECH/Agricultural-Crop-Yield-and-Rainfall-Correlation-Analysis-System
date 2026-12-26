@@ -14,6 +14,10 @@ def rows(folder,keys):
                 yield {k:v if k in ('state','crop','period') else float(v) for k,v in zip(keys.split(),line)}
 @app.get('/')
 def home():return app.send_static_file('index.html')
+@app.get('/reliability')
+def reliability_page():
+    from reliability import page
+    return page()
 @app.get('/data')
 def data():
     try:
