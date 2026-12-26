@@ -43,9 +43,22 @@ let shown='';
 function pills(){document.querySelectorAll('#filters select:not([data-done])').forEach(sel=>{sel.dataset.done=1;if(sel.options.length>8)return;
  const label=sel.parentElement,box=Object.assign(document.createElement('div'),{className:'chips'});label.classList.add('chipped');
  [...sel.options].forEach(o=>{const b=Object.assign(document.createElement('button'),{textContent:o.text,className:o.value===sel.value?'on':''});b.type='button';b.onclick=e=>{e.preventDefault();sel.value=o.value;sel.onchange()};box.append(b)});label.append(box)})}
+function more(page){if((page!=='Rainfall'&&page!=='Correlation')||view.querySelector('.extra'))return;
+ const card=document.createElement('article');card.className='extra';let cfg,h,note;
+ if(page==='Rainfall'){const m=new Map(p.filter(r=>r.state===state).map(r=>[r.year,r.annual])),yrs=[...m.keys()].sort(),avg=[...m.values()].reduce((a,b)=>a+b,0)/m.size,d=yrs.map(y=>Math.round(m.get(y)-avg));
+  h='Wetter or drier than usual';note='Annual rain minus the average of the years shown ('+Math.round(avg).toLocaleString('en-IN')+' mm). Green is wetter, orange is drier.';
+  cfg={type:'bar',data:{labels:yrs,datasets:[{label:'Difference (mm)',data:d,backgroundColor:d.map(v=>v>=0?'#16a34a':'#d97706')}]}}}
+ else{const rows=c.filter(x=>x.period===period).sort((a,b)=>b.r-a.r),name=x=>x.state+' • '+x.crop;
+  h='All results compared';note=period+' rainfall. Green bars are positive, orange are negative. The darker bar is your selection.';
+  cfg={type:'bar',data:{labels:rows.map(name),datasets:[{label:'r',data:rows.map(x=>+x.r.toFixed(3)),backgroundColor:rows.map(x=>x.state===state&&x.crop===crop?(x.r>=0?'#14532d':'#7c2d12'):(x.r>=0?'#4ade80':'#fbbf24'))}]},options:{indexAxis:'y',scales:{y:{ticks:{autoSkip:false,font:{size:10}}}}}}}
+ card.innerHTML='<h2>'+h+'</h2><p>'+note+'</p><div class="plot" style="height:'+(page==='Rainfall'?320:520)+'px"><canvas></canvas></div>';
+ const first=view.querySelector('canvas')?.closest('article');first?first.after(card):view.append(card);
+ cfg.options={...cfg.options,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}};
+ charts.push(new Chart(card.querySelector('canvas'),cfg))}
 function refresh(){const page=title.textContent;document.body.classList.toggle('home',page==='Overview');pills();tip.textContent=help[page]||'';
  if(!nav.querySelector('a'))nav.append(Object.assign(document.createElement('a'),{href:script.dataset.link,textContent:'Data reliability'}));
  const banner=view.querySelector('.banner:not(.hero)');if(banner){hero(banner);view.querySelectorAll('.metric b').forEach(count)}
+ more(page);
  view.querySelectorAll('canvas').forEach(c=>{const card=c.closest('article');if(card&&!card.querySelector('.tools'))tools(card)});
  if(page==='Methodology'&&!view.querySelector('.pipe'))pipeline();shown=page}
 new MutationObserver(()=>requestAnimationFrame(refresh)).observe(view,{childList:true});
